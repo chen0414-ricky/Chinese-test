@@ -3,379 +3,765 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>形音義簡答練習</title>
+<title>國文測驗</title>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Serif+TC:wght@400;500;700;900&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
 <style>
-@import url('https://fonts.googleapis.com/css2?family=Noto+Serif+TC:wght@300;400;700;900&family=Noto+Sans+TC:wght@300;400;500&display=swap');
+* { margin:0; padding:0; box-sizing:border-box; -webkit-tap-highlight-color:transparent; }
 
 :root {
-  --bg: #0e0c09;
-  --surface: #1a1710;
-  --card: #211e14;
-  --border: #3a3420;
-  --gold: #c9a84c;
-  --gold2: #e8c87a;
-  --red: #b83a2a;
-  --ink: #f0e8d0;
-  --muted: #8a7e62;
-  --correct: #3a7d5a;
-  --correct-bg: #0f2a1e;
-  --wrong: #8b2020;
-  --wrong-bg: #2a0f0f;
+  --bg:       #0c0c0f;
+  --s1:       #13131a;
+  --s2:       #1a1a24;
+  --s3:       #21212e;
+  --border:   rgba(255,255,255,.07);
+  --border2:  rgba(255,255,255,.13);
+  --text:     #f0f0f5;
+  --sub:      #9090aa;
+  --muted:    #505068;
+  --accent:   #6c8fff;
+  --green:    #3dffa0;
+  --red:      #ff4d6a;
+  --gold:     #ffc96b;
+  --purple:   #b87fff;
+  --orange:   #ff9a5c;
 }
 
-* { box-sizing: border-box; margin: 0; padding: 0; }
+html, body { height:100%; }
 
 body {
   background: var(--bg);
+  color: var(--text);
+  font-family: 'Inter', 'Noto Serif TC', sans-serif;
   min-height: 100vh;
-  font-family: 'Noto Sans TC', sans-serif;
-  color: var(--ink);
   display: flex;
   flex-direction: column;
   align-items: center;
-  padding: 28px 16px 60px;
+  padding: 0 0 80px;
 }
 
-/* Header */
-header {
-  text-align: center;
-  margin-bottom: 28px;
-}
-.seal {
-  display: inline-block;
-  width: 56px; height: 56px;
-  background: var(--red);
-  border-radius: 4px;
-  margin-bottom: 12px;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  font-family: 'Noto Serif TC', serif;
-  font-size: 18px;
-  font-weight: 900;
-  color: #fff;
-  letter-spacing: 1px;
-  box-shadow: 0 0 0 2px #fff2, 2px 2px 12px rgba(184,58,42,0.5);
-}
-h1 {
-  font-family: 'Noto Serif TC', serif;
-  font-size: clamp(20px, 5vw, 28px);
-  font-weight: 900;
-  letter-spacing: 8px;
-  color: var(--gold2);
-  margin-bottom: 4px;
-}
-.sub {
-  font-size: 12px;
-  color: var(--muted);
-  letter-spacing: 3px;
+/* ── SUBTLE BG ── */
+body::before {
+  content:'';
+  position:fixed; inset:0; z-index:0; pointer-events:none;
+  background:
+    radial-gradient(ellipse 70% 50% at 20% 0%, rgba(108,143,255,.07) 0%, transparent 60%),
+    radial-gradient(ellipse 50% 60% at 90% 100%, rgba(184,127,255,.05) 0%, transparent 60%);
 }
 
-/* Mode tabs */
-.modes {
-  display: flex;
-  gap: 6px;
-  margin-bottom: 20px;
-  flex-wrap: wrap;
-  justify-content: center;
-  width: 100%;
-  max-width: 540px;
-}
-.mode-btn {
-  flex: 1;
-  min-width: 80px;
-  padding: 9px 6px;
-  border: 1px solid var(--border);
-  background: var(--surface);
-  border-radius: 4px;
-  cursor: pointer;
-  font-family: 'Noto Sans TC', sans-serif;
-  font-size: 13px;
-  color: var(--muted);
-  letter-spacing: 2px;
-  transition: all 0.18s;
-}
-.mode-btn.active {
-  border-color: var(--gold);
-  color: var(--gold2);
-  background: #2a2510;
-  box-shadow: 0 0 12px rgba(201,168,76,0.15);
-}
-.mode-btn:hover:not(.active) { color: var(--ink); border-color: #5a5030; }
+.page { width:100%; max-width:640px; padding:0 20px; position:relative; z-index:1; }
 
-/* Stats */
-.stats-row {
-  display: flex;
-  gap: 20px;
-  margin-bottom: 16px;
-  font-size: 12px;
-  color: var(--muted);
-  letter-spacing: 1px;
+/* ── HEADER ── */
+.header {
+  padding: 48px 0 40px;
+  display: flex; flex-direction:column; gap:8px;
 }
-.stats-row strong { color: var(--gold2); }
-
-/* Progress */
-.progress-wrap {
-  width: 100%;
-  max-width: 540px;
-  height: 3px;
-  background: var(--border);
-  border-radius: 2px;
-  margin-bottom: 20px;
-  overflow: hidden;
+.header-tag {
+  font-size:11px; font-weight:600; letter-spacing:3px;
+  color:var(--accent); text-transform:uppercase; opacity:.8;
 }
-.progress-fill {
-  height: 100%;
-  background: linear-gradient(90deg, var(--red), var(--gold));
-  transition: width 0.4s ease;
-  border-radius: 2px;
+.header-title {
+  font-family:'Noto Serif TC', serif;
+  font-size:clamp(26px,5vw,38px); font-weight:900;
+  color:var(--text); line-height:1.15;
+}
+.header-title em { font-style:normal; color:var(--accent); }
+.header-desc {
+  font-size:13px; color:var(--sub); line-height:1.6; margin-top:2px;
 }
 
-/* Card */
-.card {
-  background: var(--card);
-  border: 1px solid var(--border);
-  border-radius: 8px;
-  width: 100%;
-  max-width: 540px;
-  padding: 28px 24px 24px;
-  box-shadow: 0 8px 40px rgba(0,0,0,0.5);
-  position: relative;
-  overflow: hidden;
-  animation: fadeUp 0.25s ease;
+/* ── TABS ── */
+.tabs {
+  display:flex; gap:6px; margin-bottom:28px;
+  overflow-x:auto; padding-bottom:2px;
+  scrollbar-width:none;
 }
-@keyframes fadeUp {
-  from { opacity: 0; transform: translateY(10px); }
-  to   { opacity: 1; transform: none; }
+.tabs::-webkit-scrollbar { display:none; }
+.tab {
+  flex-shrink:0;
+  padding:8px 16px;
+  border-radius:999px;
+  border:1px solid var(--border2);
+  background:var(--s1);
+  font-size:13px; font-weight:500; color:var(--sub);
+  cursor:pointer; transition:all .18s; white-space:nowrap;
 }
-.card::before {
-  content: '';
-  position: absolute;
-  top: 0; left: 0; right: 0;
-  height: 2px;
-  background: linear-gradient(90deg, var(--red), var(--gold), transparent);
+.tab:hover { color:var(--text); border-color:rgba(255,255,255,.22); }
+.tab.active {
+  background:var(--accent);
+  border-color:var(--accent);
+  color:#fff; font-weight:600;
 }
 
-.q-type-tag {
-  display: inline-block;
-  font-size: 10px;
-  letter-spacing: 3px;
-  color: var(--gold);
-  border: 1px solid #3a3010;
-  background: #2a2010;
-  padding: 3px 10px;
-  border-radius: 2px;
-  margin-bottom: 18px;
-  font-weight: 500;
+/* ── STATS STRIP ── */
+.stats-strip {
+  display:grid; grid-template-columns:repeat(4,1fr);
+  gap:8px; margin-bottom:24px;
 }
+.stat {
+  background:var(--s1);
+  border:1px solid var(--border);
+  border-radius:14px;
+  padding:16px 12px;
+  display:flex; flex-direction:column; align-items:center; gap:4px;
+}
+.stat-n {
+  font-family:'Inter', sans-serif;
+  font-size:26px; font-weight:700; line-height:1;
+  color:var(--text);
+}
+.stat-n.c-score  { color:var(--accent); }
+.stat-n.c-ok     { color:var(--green); }
+.stat-n.c-fail   { color:var(--red); }
+.stat-n.c-left   { color:var(--gold); }
+.stat-l {
+  font-size:10px; font-weight:600; letter-spacing:1.5px;
+  color:var(--muted); text-transform:uppercase;
+}
+
+/* ── PROGRESS ── */
+.prog-wrap { margin-bottom:28px; }
+.prog-meta {
+  display:flex; justify-content:space-between;
+  font-size:12px; color:var(--muted); margin-bottom:8px;
+  font-weight:500;
+}
+.prog-track {
+  height:3px; background:var(--s3); border-radius:2px; overflow:hidden;
+}
+.prog-bar {
+  height:100%; width:0%; border-radius:2px;
+  background:linear-gradient(90deg,var(--accent),var(--green));
+  transition:width .5s cubic-bezier(.4,0,.2,1);
+}
+
+/* ── QUESTION CARD ── */
+.q-card {
+  background:var(--s1);
+  border:1px solid var(--border);
+  border-radius:20px;
+  padding:28px 26px 24px;
+  margin-bottom:12px;
+  animation: cardIn .3s cubic-bezier(.4,0,.2,1);
+}
+@keyframes cardIn {
+  from { opacity:0; transform:translateY(12px); }
+  to   { opacity:1; transform:translateY(0); }
+}
+
+.q-meta {
+  display:flex; justify-content:space-between; align-items:center;
+  margin-bottom:20px;
+}
+.q-badge {
+  display:inline-flex; align-items:center; gap:6px;
+  padding:5px 13px;
+  border-radius:999px;
+  font-size:11px; font-weight:600; letter-spacing:.5px;
+  border:1px solid;
+}
+.q-badge.bs  { background:rgba(108,143,255,.12); border-color:rgba(108,143,255,.35); color:var(--accent); }
+.q-badge.bm  { background:rgba(61,255,160,.10);  border-color:rgba(61,255,160,.30);  color:var(--green); }
+.q-badge.bf  { background:rgba(255,154,92,.10);  border-color:rgba(255,154,92,.30);  color:var(--orange); }
+.q-badge.bt  { background:rgba(184,127,255,.10); border-color:rgba(184,127,255,.30); color:var(--purple); }
+.q-badge.bu  { background:rgba(255,201,107,.10); border-color:rgba(255,201,107,.30); color:var(--gold); }
+
+.q-counter {
+  font-size:12px; font-weight:500; color:var(--muted);
+}
+.q-counter b { color:var(--sub); }
 
 .q-text {
-  font-family: 'Noto Serif TC', serif;
-  font-size: clamp(16px, 4vw, 22px);
-  font-weight: 600;
-  line-height: 1.9;
-  color: var(--ink);
-  margin-bottom: 24px;
+  font-family:'Noto Serif TC', serif;
+  font-size:clamp(17px,3vw,22px);
+  font-weight:500; line-height:1.9;
+  color:var(--text);
+  margin-bottom:28px; min-height:52px;
 }
-.q-text .hi {
-  color: var(--gold2);
-  border-bottom: 1px solid var(--gold);
-}
+.q-text .hl { color:var(--gold); font-weight:700; }
 
-/* Input area */
-.input-wrap {
-  display: flex;
-  gap: 8px;
-  margin-bottom: 14px;
-}
-.ans-input {
-  flex: 1;
-  background: var(--surface);
-  border: 1px solid var(--border);
-  border-radius: 4px;
-  padding: 11px 14px;
-  font-family: 'Noto Serif TC', serif;
-  font-size: 16px;
-  color: var(--ink);
-  outline: none;
-  transition: border-color 0.15s;
-  letter-spacing: 2px;
-}
-.ans-input:focus { border-color: var(--gold); }
-.ans-input.ok  { border-color: var(--correct); background: var(--correct-bg); }
-.ans-input.no  { border-color: var(--wrong);   background: var(--wrong-bg); }
+/* ── CHOICES ── */
+.choices { display:flex; flex-direction:column; gap:10px; }
 
-.submit-btn {
-  padding: 11px 20px;
-  background: var(--gold);
-  border: none;
-  border-radius: 4px;
-  cursor: pointer;
-  font-family: 'Noto Serif TC', serif;
-  font-size: 14px;
-  color: #0e0c09;
-  font-weight: 700;
-  letter-spacing: 2px;
-  transition: opacity 0.15s;
-  white-space: nowrap;
+.choice {
+  display:flex; align-items:center; gap:14px;
+  padding:17px 18px;
+  background:var(--s2);
+  border:1px solid var(--border);
+  border-radius:14px;
+  cursor:pointer;
+  transition:all .16s;
+  text-align:left;
+  font-family:'Noto Serif TC', serif;
+  font-size:clamp(14px,2.2vw,16px);
+  font-weight:500; line-height:1.55;
+  color:var(--text);
 }
-.submit-btn:hover { opacity: 0.85; }
-.submit-btn:disabled { opacity: 0.4; cursor: default; }
+.choice:hover:not(:disabled) {
+  background:var(--s3);
+  border-color:rgba(255,255,255,.2);
+  transform:translateY(-1px);
+}
+.choice .ch-idx {
+  flex-shrink:0;
+  width:30px; height:30px; border-radius:8px;
+  background:var(--s3);
+  display:flex; align-items:center; justify-content:center;
+  font-family:'Inter',sans-serif;
+  font-size:12px; font-weight:700; color:var(--muted);
+  transition:all .16s;
+}
+.choice:hover:not(:disabled) .ch-idx {
+  background:rgba(108,143,255,.18);
+  color:var(--accent);
+}
+.choice.correct {
+  background:rgba(61,255,160,.08);
+  border-color:rgba(61,255,160,.4);
+  color:var(--green);
+  animation:cPulse .35s ease;
+}
+.choice.correct .ch-idx { background:rgba(61,255,160,.2); color:var(--green); }
+@keyframes cPulse {
+  0%   { box-shadow:0 0 0 0 rgba(61,255,160,.35); }
+  60%  { box-shadow:0 0 0 12px rgba(61,255,160,0); }
+  100% { box-shadow:none; }
+}
+.choice.wrong {
+  background:rgba(255,77,106,.07);
+  border-color:rgba(255,77,106,.4);
+  color:var(--red);
+  animation:wShake .28s ease;
+}
+.choice.wrong .ch-idx { background:rgba(255,77,106,.18); color:var(--red); }
+@keyframes wShake {
+  0%,100% { transform:translateX(0); }
+  25%     { transform:translateX(-6px); }
+  75%     { transform:translateX(6px); }
+}
+.choice.dim { opacity:.35; }
 
-/* Hint: show partial answer blanks */
-.hint-row {
-  display: flex;
-  gap: 6px;
-  margin-bottom: 14px;
-  flex-wrap: wrap;
-  align-items: center;
-}
-.blank-char {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  width: 28px; height: 32px;
-  border-bottom: 1.5px solid var(--muted);
-  font-family: 'Noto Serif TC', serif;
-  font-size: 18px;
-  color: var(--gold2);
-  letter-spacing: 0;
-}
-.blank-char.space { width: 14px; border-bottom: none; }
-
-/* Feedback */
+/* ── FEEDBACK ── */
 .feedback {
-  padding: 14px 16px;
-  border-radius: 4px;
-  font-size: 14px;
-  line-height: 1.9;
-  display: none;
-  font-family: 'Noto Serif TC', serif;
+  margin-top:16px;
+  padding:16px 18px;
+  border-radius:14px;
+  font-size:14px; line-height:1.7;
+  display:none; animation:fadeUp .22s ease;
 }
-.feedback.show { display: block; animation: fadeUp 0.2s ease; }
-.feedback.ok { background: var(--correct-bg); border-left: 3px solid var(--correct); color: #7fd4a8; }
-.feedback.no { background: var(--wrong-bg);   border-left: 3px solid var(--wrong);   color: #e07070; }
-.feedback .note { font-size: 12px; color: var(--muted); margin-top: 6px; }
+@keyframes fadeUp {
+  from { opacity:0; transform:translateY(5px); }
+  to   { opacity:1; transform:translateY(0); }
+}
+.feedback.show { display:block; }
+.feedback.fb-ok {
+  background:rgba(61,255,160,.07);
+  border:1px solid rgba(61,255,160,.22);
+}
+.feedback.fb-fail {
+  background:rgba(255,77,106,.07);
+  border:1px solid rgba(255,77,106,.22);
+}
+.fb-head {
+  font-weight:700; font-size:15px; margin-bottom:6px;
+  display:flex; align-items:center; gap:8px;
+}
+.fb-ok .fb-head  { color:var(--green); }
+.fb-fail .fb-head{ color:var(--red); }
+.fb-ans  { color:var(--gold); font-weight:600; }
+.fb-note {
+  color:var(--sub); font-size:13px; margin-top:6px;
+  line-height:1.65;
+  font-family:'Noto Serif TC', serif;
+}
+.fb-yours { color:var(--red); }
 
-/* Next button */
+/* ── NEXT BTN ── */
 .next-btn {
-  display: none;
-  width: 100%;
-  margin-top: 16px;
-  padding: 12px;
-  background: transparent;
-  border: 1px solid var(--gold);
-  border-radius: 4px;
-  color: var(--gold2);
-  font-family: 'Noto Serif TC', serif;
-  font-size: 14px;
-  letter-spacing: 4px;
-  cursor: pointer;
-  transition: all 0.15s;
+  display:none; width:100%; margin-top:12px;
+  padding:17px;
+  background:var(--accent);
+  border:none; border-radius:14px;
+  color:#fff;
+  font-family:'Inter', sans-serif;
+  font-size:14px; font-weight:700; letter-spacing:.5px;
+  cursor:pointer; transition:all .18s;
 }
-.next-btn.show { display: block; }
-.next-btn:hover { background: #2a2510; }
+.next-btn:hover { background:#7fa0ff; transform:translateY(-1px); box-shadow:0 8px 28px rgba(108,143,255,.28); }
+.next-btn.show { display:block; animation:fadeUp .22s ease; }
 
-/* Skip btn */
-.skip-btn {
-  background: none;
-  border: none;
-  color: var(--muted);
-  font-size: 12px;
-  cursor: pointer;
-  letter-spacing: 1px;
-  margin-top: 8px;
-  text-decoration: underline;
-  font-family: 'Noto Sans TC', sans-serif;
+/* ── RESULT ── */
+.result {
+  display:none;
+  background:var(--s1);
+  border:1px solid var(--border);
+  border-radius:24px;
+  padding:44px 28px 36px;
+  text-align:center;
+  animation:cardIn .35s ease;
 }
-.skip-btn:hover { color: var(--ink); }
+.result.show { display:block; }
+.result-tag {
+  font-size:11px; font-weight:600; letter-spacing:3px;
+  color:var(--muted); text-transform:uppercase; margin-bottom:12px;
+}
+.result-score {
+  font-family:'Inter', sans-serif;
+  font-size:80px; font-weight:800; line-height:1;
+  color:var(--text); margin-bottom:4px;
+}
+.result-score span { color:var(--accent); }
+.result-of { font-size:14px; color:var(--muted); margin-bottom:16px; }
+.result-grade { font-size:30px; margin-bottom:32px; }
 
-/* Result */
-.result-panel { text-align: center; padding: 16px 0 8px; }
-.big-score {
-  font-family: 'Noto Serif TC', serif;
-  font-size: 64px;
-  font-weight: 900;
-  background: linear-gradient(135deg, var(--red), var(--gold2));
-  -webkit-background-clip: text;
-  -webkit-text-fill-color: transparent;
-  background-clip: text;
-  line-height: 1;
+.result-grid {
+  display:grid; grid-template-columns:repeat(3,1fr);
+  gap:10px; margin-bottom:28px;
 }
-.score-sub { font-size: 13px; color: var(--muted); margin: 8px 0 20px; letter-spacing: 2px; }
-.result-msg { font-family: 'Noto Serif TC', serif; font-size: 15px; color: var(--ink); margin-bottom: 24px; }
-.restart-btn {
-  padding: 12px 36px;
-  border: 1px solid var(--gold);
-  background: transparent;
-  border-radius: 4px;
-  color: var(--gold2);
-  font-family: 'Noto Serif TC', serif;
-  font-size: 14px;
-  letter-spacing: 4px;
-  cursor: pointer;
-  transition: all 0.18s;
+.rg {
+  background:var(--s2);
+  border:1px solid var(--border);
+  border-radius:14px;
+  padding:18px 10px;
 }
-.restart-btn:hover { background: #2a2510; }
+.rg-n { font-family:'Inter',sans-serif; font-size:24px; font-weight:700; margin-bottom:4px; }
+.rg-l { font-size:11px; color:var(--muted); font-weight:600; letter-spacing:1px; text-transform:uppercase; }
+.rg-ok   .rg-n { color:var(--green); }
+.rg-fail .rg-n { color:var(--red); }
+.rg-acc  .rg-n { color:var(--gold); }
 
-/* Wrong list */
-.wrong-list { margin-top: 24px; text-align: left; }
-.wrong-list h3 { font-size: 12px; letter-spacing: 3px; color: var(--muted); margin-bottom: 12px; border-bottom: 1px solid var(--border); padding-bottom: 8px; }
-.wrong-item { font-size: 13px; font-family: 'Noto Serif TC', serif; color: var(--ink); padding: 8px 0; border-bottom: 1px solid var(--border); line-height: 1.8; }
-.wrong-item .wa { color: var(--wrong); font-size: 12px; }
-.wrong-item .ca { color: var(--correct); }
+/* breakdown */
+.breakdown { text-align:left; margin-bottom:28px; }
+.bd-title {
+  font-size:11px; font-weight:600; letter-spacing:2px;
+  color:var(--muted); text-transform:uppercase; margin-bottom:14px;
+}
+.bd-row {
+  display:flex; align-items:center; gap:12px; margin-bottom:10px;
+}
+.bd-lbl {
+  width:70px; font-size:13px; color:var(--sub);
+  display:flex; align-items:center; gap:5px; flex-shrink:0;
+}
+.bd-track {
+  flex:1; height:6px; background:var(--s3); border-radius:3px; overflow:hidden;
+}
+.bd-fill { height:100%; border-radius:3px; transition:width .9s cubic-bezier(.4,0,.2,1); }
+.bd-pct { font-size:12px; color:var(--muted); width:32px; text-align:right; font-weight:500; }
+
+/* review */
+.review { display:none; margin-top:20px; text-align:left; max-height:480px; overflow-y:auto;
+  scrollbar-width:thin; scrollbar-color:var(--s3) transparent; }
+.review.show { display:block; }
+.ri {
+  padding:14px 16px; margin-bottom:8px;
+  border-radius:12px; border:1px solid;
+  font-size:13px; line-height:1.7;
+}
+.ri.ri-fail {
+  background:rgba(255,77,106,.05);
+  border-color:rgba(255,77,106,.2);
+}
+.ri-type {
+  display:inline-block; padding:2px 9px; border-radius:999px;
+  font-size:10px; font-weight:600; letter-spacing:.5px;
+  margin-bottom:6px; border:1px solid;
+}
+.ri-q { color:var(--text); margin-bottom:6px; font-family:'Noto Serif TC',serif; font-size:14px; }
+.ri-row { display:flex; gap:18px; flex-wrap:wrap; font-size:12px; }
+.ri-note { font-size:12px; color:var(--muted); margin-top:5px; font-family:'Noto Serif TC',serif; }
+
+.result-btns { display:flex; gap:10px; justify-content:center; margin-bottom:0; }
+.rbtn {
+  padding:14px 32px; border-radius:12px;
+  font-family:'Inter',sans-serif;
+  font-size:13px; font-weight:600;
+  cursor:pointer; transition:all .18s;
+}
+.rbtn-primary {
+  background:var(--accent); border:none; color:#fff;
+}
+.rbtn-primary:hover { background:#7fa0ff; transform:translateY(-1px); }
+.rbtn-ghost {
+  background:transparent;
+  border:1px solid var(--border2); color:var(--sub);
+}
+.rbtn-ghost:hover { border-color:rgba(255,255,255,.25); color:var(--text); }
+
+/* ── COMBO ── */
+.combo {
+  position:fixed; top:24px; right:24px; z-index:99;
+  background:var(--s2); border:1px solid var(--gold);
+  border-radius:12px; padding:10px 18px;
+  font-family:'Inter',sans-serif;
+  font-size:14px; font-weight:700; color:var(--gold);
+  display:none; opacity:0;
+}
+.combo.show { display:block; animation:comboPop .25s ease forwards; }
+@keyframes comboPop {
+  0%   { opacity:0; transform:scale(.85) translateY(-4px); }
+  70%  { opacity:1; transform:scale(1.06); }
+  100% { opacity:1; transform:scale(1); }
+}
+
+/* responsive */
+@media(max-width:480px){
+  .stats-strip { grid-template-columns:repeat(2,1fr); }
+  .result-grid { grid-template-columns:repeat(3,1fr); }
+  .q-card { padding:22px 18px 20px; }
+}
 </style>
 </head>
 <body>
 
-<header>
-  <div style="display:flex;justify-content:center">
-    <div class="seal">文</div>
+<div class="combo" id="combo"></div>
+
+<div class="page">
+
+  <div class="header">
+    <div class="header-tag">孟子篇 · 段考備戰</div>
+    <div class="header-title">國文<em>形音義</em>測驗</div>
+    <div class="header-desc">注音讀音 · 字義解釋 · 字形辨識 · 通假字 · 詞性用法</div>
   </div>
-  <h1>形 音 義</h1>
-  <p class="sub">孟子選文 · 簡答練習</p>
-</header>
 
-<div class="modes">
-  <button class="mode-btn active" data-mode="all"  onclick="setMode(this)">◈ 綜合</button>
-  <button class="mode-btn"        data-mode="form" onclick="setMode(this)">字　形</button>
-  <button class="mode-btn"        data-mode="tone" onclick="setMode(this)">字　音</button>
-  <button class="mode-btn"        data-mode="mean" onclick="setMode(this)">字　義</button>
-</div>
+  <div class="tabs" id="tabs"></div>
 
-<div class="progress-wrap"><div class="progress-fill" id="prog"></div></div>
-<div class="stats-row">
-  <span>第 <strong id="cur">1</strong> / <strong id="tot">—</strong> 題</span>
-  <span>✓ <strong id="rc">0</strong></span>
-  <span>✗ <strong id="wc">0</strong></span>
-</div>
+  <div class="stats-strip">
+    <div class="stat"><div class="stat-n c-score" id="sScore">0</div><div class="stat-l">Score</div></div>
+    <div class="stat"><div class="stat-n c-ok"    id="sOk">0</div><div class="stat-l">答對</div></div>
+    <div class="stat"><div class="stat-n c-fail"  id="sFail">0</div><div class="stat-l">答錯</div></div>
+    <div class="stat"><div class="stat-n c-left"  id="sLeft">—</div><div class="stat-l">剩餘</div></div>
+  </div>
 
-<div class="card" id="card">
-  <!-- injected by JS -->
+  <div class="prog-wrap">
+    <div class="prog-meta">
+      <span id="progLabel">0 / 0</span>
+      <span id="progPct">0%</span>
+    </div>
+    <div class="prog-track"><div class="prog-bar" id="progBar"></div></div>
+  </div>
+
+  <!-- Question -->
+  <div class="q-card" id="qCard">
+    <div class="q-meta">
+      <div class="q-badge" id="qBadge"></div>
+      <div class="q-counter">Q <b id="qN">1</b> / <span id="qT">1</span></div>
+    </div>
+    <div class="q-text" id="qText"></div>
+    <div class="choices" id="choices"></div>
+    <div class="feedback" id="feedback"></div>
+    <button class="next-btn" id="nextBtn" onclick="next()">繼續下一題</button>
+  </div>
+
+  <!-- Result -->
+  <div class="result" id="result">
+    <div class="result-tag">Quiz Complete</div>
+    <div class="result-score"><span id="rS">0</span></div>
+    <div class="result-of" id="rOf">/ 0 分</div>
+    <div class="result-grade" id="rG"></div>
+    <div class="result-grid">
+      <div class="rg rg-ok">  <div class="rg-n" id="rOk">0</div>  <div class="rg-l">答對</div></div>
+      <div class="rg rg-fail"><div class="rg-n" id="rFail">0</div><div class="rg-l">答錯</div></div>
+      <div class="rg rg-acc"> <div class="rg-n" id="rAcc">0%</div><div class="rg-l">正確率</div></div>
+    </div>
+    <div class="breakdown" id="breakdown"></div>
+    <div class="result-btns">
+      <button class="rbtn rbtn-primary" onclick="restart()">再來一次</button>
+      <button class="rbtn rbtn-ghost"   onclick="toggleReview()">查看錯題</button>
+    </div>
+    <div class="review" id="review"></div>
+  </div>
+
 </div>
 
 <script>
-// ── Question bank ──────────────────────────────────────────
-// type: form=字形  tone=字音  mean=字義
-// q: question text (use {{word}} to highlight)
-// ans: accepted answers (array, any match OK)
-// prompt: what to fill in
-// note: explanation shown after answer
-const ALL = [
+// ══════════════════════════════════
+// CONFIG
+// ══════════════════════════════════
+const TYPES = {
+  sound:   { label:'注音讀音', icon:'🔊', cls:'bs', bar:'#6c8fff' },
+  meaning: { label:'字義解釋', icon:'📖', cls:'bm', bar:'#3dffa0' },
+  form:    { label:'字形辨識', icon:'✍️', cls:'bf', bar:'#ff9a5c' },
+  tone:    { label:'通假字',   icon:'🔀', cls:'bt', bar:'#b87fff' },
+  usage:   { label:'詞性用法', icon:'⚙️', cls:'bu', bar:'#ffc96b' },
+};
 
-  // ── 字形 ─────────────────────────────────────
-  { type:'form', q:'「德慧術知」中「知」通哪個字？', ans:['智'], note:'知ㄓˋ通「智」，表智慧。' },
-  { type:'form', q:'「莩」通哪個字？', ans:['殍'], note:'莩通「殍」，餓死之人。' },
-  { type:'form', q:'「畜」在孟子語境中通哪個字？', ans:['蓄'], note:'畜通「蓄」，儲存之意。' },
-  { type:'form', q:'「為淵敺魚」的「敺」是哪個字的古字？', ans:['驅'], note:'敺為「驅」的古字，驅趕。' },
-  { type:'form', q:'「數罟」的「罟」是什麼？（一字）', ans:['網','漁網'], note:'罟，漁網；數罟即細密的漁網。' },
-  { type:'form', q:'「莩」字的部首為何？', ans:['艸','草','艹'], note:'莩上方為艸部。' },
+const Q = [
+  // 注音讀音 ─────────────────────────────────────
+  { t:'sound', q:'「怵惕」的「怵」正確讀音？', a:'ㄔㄨˋ', w:['ㄓㄨˋ','ㄒㄩˋ','ㄔㄨˊ'], note:'怵：驚惶，讀ㄔㄨˋ。' },
+  { t:'sound', q:'「粢盛」的「粢」注音為？', a:'ㄗ（陰平）', w:['ㄘˊ','ㄐㄧ','ㄗˋ'], note:'粢：祭祀穀物，讀ㄗ陰平。' },
+  { t:'sound', q:'「數罟不入洿池」的「數」讀？', a:'ㄘㄨˋ', w:['ㄕㄨˋ','ㄕㄨˇ','ㄕㄨ'], note:'數罟：細密漁網，此讀ㄘㄨˋ。' },
+  { t:'sound', q:'「洿池」的「洿」注音？', a:'ㄨ（陰平）', w:['ㄏㄨ','ㄨˊ','ㄨˇ'], note:'洿：深水池，讀ㄨ陰平。' },
+  { t:'sound', q:'「穀不可勝食」的「勝」讀？', a:'ㄕㄥ（陰平）', w:['ㄕㄥˋ','ㄔㄥˊ','ㄕㄥˊ'], note:'勝：盡，讀ㄕㄥ陰平，非勝利之ㄕㄥˋ。' },
+  { t:'sound', q:'「彘」的讀音？', a:'ㄓˋ', w:['ㄓˊ','ㄓㄣˋ','ㄓㄜˋ'], note:'彘：豬，讀ㄓˋ。' },
+  { t:'sound', q:'「莩」的讀音？', a:'ㄆㄧㄠˇ', w:['ㄈㄨˊ','ㄆㄧˊ','ㄆㄠˇ'], note:'莩通殍，餓死之人，讀ㄆㄧㄠˇ。' },
+  { t:'sound', q:'「粢盛」中「盛」的讀音？', a:'ㄔㄥˊ', w:['ㄕㄥˋ','ㄔㄥˋ','ㄕㄥ'], note:'盛：盛放，讀ㄔㄥˊ。' },
+  { t:'sound', q:'「喪死無憾」的「喪」作動詞讀？', a:'ㄙㄤ（陰平）', w:['ㄙㄤˋ','ㄙㄤˊ','ㄙㄤˇ'], note:'喪死：辦喪事，動詞讀ㄙㄤ陰平。' },
+  { t:'sound', q:'「王天下」中「王」作動詞讀？', a:'ㄨㄤˋ', w:['ㄨㄤˊ','ㄨㄤ','ㄨㄤˇ'], note:'王作動詞稱王，讀ㄨㄤˋ。' },
+  { t:'sound', q:'「棄甲曳兵」的「曳」讀？', a:'ㄧˋ', w:['ㄩˋ','ㄝˋ','ㄧˊ'], note:'曳：拖，讀ㄧˋ。' },
+  { t:'sound', q:'「內交」的「內」讀？', a:'ㄋㄚˋ', w:['ㄋㄟˋ','ㄋㄜˋ','ㄌㄧˋ'], note:'內通納，引納結交，讀ㄋㄚˋ。' },
 
-  // ── 字音 ─────────────────────────────────────
-  { type:'tone', q:'「怵惕」的「怵」讀音？', ans:['ㄔㄨˋ','chù'], note:'怵ㄔㄨˋ，恐懼、警戒。' },
-  { type:'tone', q:'「怵惕」的「惕」讀音？', ans:['ㄊㄧˋ','tì'], note:'惕ㄊㄧˋ，謹慎警戒。' },
-  { type:'tone', q:'「粢盛」的「粢」讀音？', ans:['ㄗ','zī'], note:'粢ㄗˉ（陰平），祭祀穀物。' },
-  { type:'tone', q:'「粢盛」的「盛」讀音？', ans:['ㄔㄥˊ','chéng'], note:'盛ㄔㄥˊ，盛裝；此非ㄕㄥˋ。' },
-  { type:'tone', q:'「數罟」的「數」讀音？', ans:['ㄘㄨˋ','cù'], note:'數ㄘㄨˋ，細密的；非計算之ㄕㄨˋ。' },
-  { type:'tone', q:'「穀不可勝食」的「勝」讀音？', ans:['ㄕㄥ','shēng'], note:'勝ㄕㄥˉ（陰平），盡、完的意思。' },
- 
+  // 字義解釋 ─────────────────────────────────────
+  { t:'meaning', q:'「內交」的意思是？', a:'結交', w:['內部交際','交換財物','進貢'], note:'內：納，結交之意。' },
+  { t:'meaning', q:'「自賊」中「賊」義為？', a:'傷害自己', w:['偷竊','背叛','殺害'], note:'自賊：傷害自己善良本性。' },
+  { t:'meaning', q:'「社稷」代指？', a:'國家（土神與穀神）', w:['皇帝與臣子','文廟武廟','百姓'], note:'社：土神；稷：穀神，合稱社稷代指國家。' },
+  { t:'meaning', q:'「放心」在「求其放心而已矣」的意思？', a:'亡失放失的善心', w:['放鬆心情','解放思想','隨心所欲'], note:'放心：散失亡失的本心，非現代意思。' },
+  { t:'meaning', q:'「丘民」意指？', a:'百姓', w:['山丘之民','流亡者','邊境居民'], note:'丘民：普通百姓。' },
+  { t:'meaning', q:'「祭祀以時」的「以」義？', a:'按照', w:['用來','因為','以便'], note:'以時：按照時節，以作介詞。' },
+  { t:'meaning', q:'「所欲與之聚之」的「與」義？', a:'為、替', w:['給予','和、跟','贊同'], note:'與：為、替，介詞，非連詞。' },
+  { t:'meaning', q:'「不違農時」的「違」義？', a:'耽誤、妨礙', w:['違背原則','離開','錯過'], note:'違農時：耽誤農時。' },
+  { t:'meaning', q:'「罟」義為？', a:'漁網', w:['魚簍','魚餌','漁船'], note:'罟：網，尤指細密漁網。' },
+  { t:'meaning', q:'「歸仁」意指？', a:'歸附仁德之君', w:['回歸仁義','返回家鄉','歸附仁慈者'], note:'歸仁：民心歸附仁德統治者。' },
+  { t:'meaning', q:'「載胥及溺」的「胥」義？', a:'互相', w:['全部','慢慢地','等待'], note:'胥：互相，副詞。' },
+  { t:'meaning', q:'「其何能淑」的「淑」義？', a:'善', w:['清澈','靜止','美麗'], note:'淑：善。' },
+  { t:'meaning', q:'「黎民」意為？', a:'民眾、百姓', w:['黑衣者','古代官員','農耕者'], note:'黎民：眾多百姓。' },
+  { t:'meaning', q:'「不知發」的「發」義？', a:'開倉賑濟', w:['出發','發現','發覺'], note:'發：開倉放糧賑濟飢民。' },
+  { t:'meaning', q:'「斯」在孟子文中常義？', a:'則、就', w:['這個','此時','斯文'], note:'斯：連詞，則、就，表順承。' },
+  { t:'meaning', q:'「疢疾」的意思？', a:'災患、苦難', w:['傳染病流行','心理創傷','戰爭災禍'], note:'疢：疾病，引申為災患。' },
+  { t:'meaning', q:'「達」在「達則兼善天下」義？', a:'顯達、通達', w:['到達目的地','傳達命令','達到標準'], note:'達：顯達，與「窮」對應。' },
+  { t:'meaning', q:'「人路」指？', a:'人必須遵守的正道', w:['人行道','通往城市之路','學者之路'], note:'人路：做人行事的正道。' },
+  { t:'meaning', q:'「庠序」指？', a:'古代學校', w:['鄉村廣場','祭祀場所','市集'], note:'庠、序：古代地方學校。' },
+  { t:'meaning', q:'「歲」在「凶歲」中意？', a:'荒年的年份', w:['冬天','老年','時節'], note:'凶歲：歉收荒年。' },
+  { t:'meaning', q:'「檢」在「不知檢」中義？', a:'節制', w:['檢查','挑選','收藏'], note:'檢：節制，不加節制地揮霍。' },
+
+  // 字形辨識 ─────────────────────────────────────
+  { t:'form', q:'「罟（漁網）」與下列哪個字同部首（罒）？', a:'罰', w:['鼓','固','苦'], note:'罟：网部（罒），罰亦是罒部。' },
+  { t:'form', q:'「粢盛」的「粢」，正確結構為？', a:'次＋米', w:['茨（艹底）','資（貝底）','諮（言旁）'], note:'粢：次＋米，祭祀穀物專字。' },
+  { t:'form', q:'「彘（豬）」的字形含哪個部件？', a:'矢（箭）', w:['豕','犬','牛'], note:'彘：上矢下豕，象豬被箭射之形。' },
+  { t:'form', q:'「莩（ㄆㄧㄠˇ）」的正確部件組合？', a:'艹＋孚', w:['氵＋孚','禾＋孚','亻＋孚'], note:'莩：艹＋孚，與「浮」形近，注意區分。' },
+  { t:'form', q:'「洿池」的「洿」，哪個部件組合正確？', a:'氵＋于＋亏', w:['土＋亏','亡＋水','广＋汗'], note:'洿：三點水旁，深水池。' },
+  { t:'form', q:'「曳」（拖）字，哪個描述正確？', a:'申字頭加橫折鉤', w:['手字旁加延','牛字旁加丿','日字底加橫'], note:'曳：拖，勿與拽混淆。' },
+
+  // 通假字 ─────────────────────────────────────
+  { t:'tone', q:'「為淵敺魚」中「敺」通？', a:'驅（趕走）', w:['毆（打擊）','嘔（嘔吐）','區（分區）'], note:'敺：驅的古字，趕走。' },
+  { t:'tone', q:'「德慧術知」的「知」通？', a:'智（ㄓˋ，智慧）', w:['知道','記憶','識別'], note:'知通智，讀ㄓˋ。' },
+  { t:'tone', q:'「永言配命」的「言」在句中為？', a:'語助詞，無義', w:['說話','言論','命令'], note:'言：助詞，調節音節，無實義。' },
+  { t:'tone', q:'「內交」的「內」通？', a:'納（引納、結交）', w:['入（進入）','腦（腦袋）','愛（喜愛）'], note:'內通納，結交引入之意。' },
+  { t:'tone', q:'「畜」在此文中通？', a:'蓄（儲存、積蓄）', w:['축（畜牧）','熟（成熟）','救（救助）'], note:'畜通蓄，儲存積蓄之意。' },
+
+  // 詞性用法 ─────────────────────────────────────
+  { t:'usage', q:'「載胥及溺」的「載」在句中詞性？', a:'連詞，則、就', w:['動詞，載運','名詞，車','副詞，已'], note:'載：連詞，表承接。' },
+  { t:'usage', q:'「焉耳」在句中的功能？', a:'句末語氣詞，表於此而已', w:['疑問詞','感嘆詞','代詞指物'], note:'焉耳：句末語氣助詞。' },
+  { t:'usage', q:'「王（ㄨㄤˋ）天下」中「王」的詞性？', a:'動詞，稱王統治', w:['名詞，君主','形容詞，高貴','副詞'], note:'王讀去聲時為動詞，稱王一統。' },
+  { t:'usage', q:'「斯天下之民至焉」的「斯」詞性？', a:'連詞，則、就', w:['指示代詞','助詞','疑問詞'], note:'斯：連詞，表因果承接。' },
+  { t:'usage', q:'「穀不可勝食」中「勝」的詞性？', a:'副詞，盡、窮盡', w:['動詞，勝利','名詞','形容詞，優秀'], note:'勝讀ㄕㄥ，副詞，盡之意。' },
+  { t:'usage', q:'「祭祀以時」的「以」詞性？', a:'介詞，按照', w:['連詞，所以','動詞，用','副詞，已經'], note:'以時：以作介詞，按照時節。' },
+];
+
+// ══════════════════════════════════
+// STATE
+// ══════════════════════════════════
+let mode='all', qs=[], cur=0, score=0, ok=0, fail=0, combo=0;
+let answered=false, log=[], tStats={};
+
+function shuf(a){ return [...a].sort(()=>Math.random()-.5); }
+
+// ══════════════════════════════════
+// TABS
+// ══════════════════════════════════
+function buildTabs(){
+  const el=document.getElementById('tabs');
+  const list=[{k:'all',label:'⚡ 全部'},...Object.entries(TYPES).map(([k,v])=>({k,label:v.icon+' '+v.label}))];
+  el.innerHTML=list.map(x=>`<button class="tab ${mode===x.k?'active':''}" onclick="setMode('${x.k}')">${x.label}</button>`).join('');
+}
+function setMode(m){ mode=m; buildTabs(); restart(); }
+
+// ══════════════════════════════════
+// INIT
+// ══════════════════════════════════
+function init(){
+  tStats={};
+  Object.keys(TYPES).forEach(t=>{ tStats[t]={ok:0,total:0}; });
+  const pool=mode==='all'?Q:Q.filter(q=>q.t===mode);
+  qs=shuf(pool);
+  cur=score=ok=fail=combo=0;
+  answered=false; log=[];
+}
+
+// ══════════════════════════════════
+// RENDER Q
+// ══════════════════════════════════
+function render(){
+  const q=qs[cur];
+  answered=false;
+  const T=TYPES[q.t];
+  document.getElementById('qCard').style.display='';
+  document.getElementById('result').className='result';
+  document.getElementById('qCard').style.animation='none';
+  requestAnimationFrame(()=>document.getElementById('qCard').style.animation='');
+
+  // badge
+  const b=document.getElementById('qBadge');
+  b.className=`q-badge ${T.cls}`;
+  b.textContent=`${T.icon} ${T.label}`;
+
+  document.getElementById('qN').textContent=cur+1;
+  document.getElementById('qT').textContent=qs.length;
+  document.getElementById('qText').innerHTML=q.q;
+
+  // choices
+  const opts=shuf([q.a,...q.w]);
+  const LBL=['A','B','C','D'];
+  document.getElementById('choices').innerHTML=opts.map((o,i)=>`
+    <button class="choice" onclick="pick(this,'${o.replace(/'/g,"\\'")}')">
+      <div class="ch-idx">${LBL[i]}</div>${o}
+    </button>`).join('');
+
+  document.getElementById('feedback').className='feedback';
+  document.getElementById('feedback').innerHTML='';
+  document.getElementById('nextBtn').className='next-btn';
+  updateBar();
+}
+
+// ══════════════════════════════════
+// PICK
+// ══════════════════════════════════
+function pick(btn, chosen){
+  if(answered) return;
+  answered=true;
+  const q=qs[cur];
+  const isOk=chosen===q.a;
+
+  document.querySelectorAll('.choice').forEach(b=>{
+    b.disabled=true;
+    const v=b.textContent.slice(1).trim();
+    if(v===q.a){ b.classList.add('correct'); }
+    else if(v===chosen&&!isOk){ b.classList.add('wrong'); }
+    else{ b.classList.add('dim'); }
+  });
+
+  tStats[q.t].total++;
+  const fb=document.getElementById('feedback');
+
+  if(isOk){
+    score+=10; ok++; combo++;
+    tStats[q.t].ok++;
+    fb.className='feedback fb-ok show';
+    const cx=combo>=3?` <span style="color:var(--gold)">🔥 ×${combo}</span>`:'';
+    fb.innerHTML=`<div class="fb-head">✓ 答對了！+10${cx}</div>${q.note?`<div class="fb-note">${q.note}</div>`:''}`;
+    if(combo>=3) showCombo(combo);
+  } else {
+    fail++; combo=0;
+    fb.className='feedback fb-fail show';
+    fb.innerHTML=`<div class="fb-head">✗ 答錯了</div>
+      <div>正確：<span class="fb-ans">${q.a}</span>　你答：<span class="fb-yours">${chosen}</span></div>
+      ${q.note?`<div class="fb-note">${q.note}</div>`:''}`;
+  }
+
+  log.push({...q, yours:chosen, isOk});
+  document.getElementById('nextBtn').className='next-btn show';
+  updateBar();
+}
+
+// ══════════════════════════════════
+// NEXT
+// ══════════════════════════════════
+function next(){
+  cur++;
+  if(cur>=qs.length){ showResult(); }
+  else { render(); }
+}
+
+// ══════════════════════════════════
+// STATS BAR
+// ══════════════════════════════════
+function updateBar(){
+  document.getElementById('sScore').textContent=score;
+  document.getElementById('sOk').textContent=ok;
+  document.getElementById('sFail').textContent=fail;
+  document.getElementById('sLeft').textContent=Math.max(0,qs.length-cur);
+  const pct=qs.length?cur/qs.length*100:0;
+  document.getElementById('progBar').style.width=pct+'%';
+  document.getElementById('progLabel').textContent=`${cur} / ${qs.length}`;
+  document.getElementById('progPct').textContent=Math.round(pct)+'%';
+}
+
+// ══════════════════════════════════
+// RESULT
+// ══════════════════════════════════
+function showResult(){
+  document.getElementById('qCard').style.display='none';
+  document.getElementById('result').className='result show';
+  const total=qs.length, maxS=total*10;
+  const acc=total?Math.round(ok/total*100):0;
+  document.getElementById('rS').textContent=score;
+  document.getElementById('rOf').textContent=`/ ${maxS} 分`;
+  document.getElementById('rOk').textContent=ok;
+  document.getElementById('rFail').textContent=fail;
+  document.getElementById('rAcc').textContent=acc+'%';
+  const grades=[
+    [95,'🏆 S　神人'],[85,'✨ A　優秀'],[75,'👍 B　良好'],[60,'📚 C　普通'],[0,'💀 D　需加強']
+  ];
+  document.getElementById('rG').textContent=grades.find(([t])=>acc>=t)[1];
+
+  // breakdown
+  const active=Object.entries(tStats).filter(([,v])=>v.total>0);
+  const bd=document.getElementById('breakdown');
+  if(active.length>1){
+    bd.innerHTML=`<div class="bd-title">各題型正確率</div>`
+      +active.map(([k,v])=>{
+        const p=Math.round(v.ok/v.total*100), T=TYPES[k];
+        return `<div class="bd-row">
+          <div class="bd-lbl">${T.icon} ${T.label}</div>
+          <div class="bd-track"><div class="bd-fill" style="width:${p}%;background:${T.bar}"></div></div>
+          <div class="bd-pct">${p}%</div>
+        </div>`;
+      }).join('');
+    bd.style.display='';
+  } else { bd.style.display='none'; }
+}
+
+// ══════════════════════════════════
+// REVIEW
+// ══════════════════════════════════
+let revOpen=false;
+function toggleReview(){
+  const r=document.getElementById('review');
+  revOpen=!revOpen;
+  if(!revOpen){ r.className='review'; return; }
+  const fails=log.filter(x=>!x.isOk);
+  if(!fails.length){
+    r.innerHTML='<div style="text-align:center;padding:24px;color:var(--green);font-size:15px;font-weight:600;">🎉 全部答對，完美！</div>';
+  } else {
+    r.innerHTML=fails.map(x=>{
+      const T=TYPES[x.t];
+      return `<div class="ri ri-fail">
+        <span class="ri-type ${T.cls}" style="border:1px solid;margin-bottom:6px;">${T.icon} ${T.label}</span>
+        <div class="ri-q">${x.q}</div>
+        <div class="ri-row">
+          <span><span style="color:var(--muted)">正確：</span><span style="color:var(--gold);font-weight:600">${x.a}</span></span>
+          <span><span style="color:var(--muted)">你答：</span><span style="color:var(--red)">${x.yours}</span></span>
+        </div>
+        ${x.note?`<div class="ri-note">${x.note}</div>`:''}
+      </div>`;
+    }).join('');
+  }
+  r.className='review show';
+}
+
+// ══════════════════════════════════
+// COMBO
+// ══════════════════════════════════
+function showCombo(n){
+  const el=document.getElementById('combo');
+  el.textContent=`🔥 COMBO ×${n}`;
+  el.className='combo show';
+  clearTimeout(el._t);
+  el._t=setTimeout(()=>{ el.className='combo'; }, 1600);
+}
+
+// ══════════════════════════════════
+// RESTART
+// ══════════════════════════════════
+function restart(){
+  init();
+  document.getElementById('result').className='result';
+  document.getElementById('review').className='review';
+  revOpen=false;
+  render();
+  updateBar();
+}
+
+buildTabs(); init(); render(); updateBar();
+</script>
+</body>
+</html>
